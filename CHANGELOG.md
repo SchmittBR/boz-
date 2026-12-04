@@ -41,4 +41,3 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Regras da casa configuráveis.
 - Histórico de partidas e ranking de vitórias.
 
-[2.0.0]: https://github.com/SchmittBR/boz-/releases/tag/v2.0.0
