@@ -3,6 +3,17 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.2.0] - 2026-12-03
+
+### Adicionado
+- Botão **Placar** no topo do modo Vez: classificação ao vivo com pontos, casas preenchidas, diferença para o líder e indicação de quem está na vez.
+- Ícones de dados em cada casa, no modo Vez e na Tabela: a face do número nas casas de 1 a 6 e um grupo de dados nas casas de jogo.
+- Aviso ao tentar marcar ponto para um jogador que não está na vez, com a opção de marcar para quem está na vez ou confirmar a marcação.
+
+### Alterado
+- No modo Vez, as casas já marcadas continuam visíveis e destacadas, com a pontuação e um ✓. Tocar nelas permite corrigir o valor.
+- Cache do service worker atualizado para `bozo-v4`.
+
 ## [2.1.0] - 2026-12-03
 
 ### Adicionado

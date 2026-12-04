@@ -123,10 +123,10 @@ body.onplay{background:var(--felt2)}
   </div>
 
 <style>
-.turn .tn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.turn .tn{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
 .turn .tn h2{font-size:clamp(28px,8vw,40px);font-weight:800;flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .turn .tn span{font-size:15px;opacity:.85;white-space:nowrap}
-.next{font-size:13px;opacity:.75;margin:-6px 0 12px}
+.next{font-size:14px;opacity:.8;margin:0 0 12px}
 .tray{background:#00000030;border-radius:16px;padding:12px;margin-bottom:12px}
 .slots{display:flex;gap:10px;justify-content:center;margin-bottom:12px;min-height:56px}
 .slots button{all:unset;cursor:pointer;border-radius:12px}
@@ -142,8 +142,35 @@ body.onplay{background:var(--felt2)}
 .cells button small{display:block;font-size:12px;opacity:.7}
 .cells button.best{border:2px solid var(--ivory)!important;background:#ffffff26!important}
 .cells button.zero b{font-size:14px;opacity:.75;font-weight:500}
-.donec{margin-top:12px;font-size:14px;opacity:.85}
-.donec span{white-space:nowrap;margin-right:12px}
+.cells button .cl{flex:1;display:block}
+.ci{display:inline-flex;align-items:center;flex:none}
+.stk{display:inline-flex;align-items:center}
+.stk .die+.die{margin-left:calc(var(--s)*-.62)}
+.stk .die{box-shadow:0 1px 0 #c9bfa5,-1px 0 3px #0004}
+.cells button.done{background:var(--ivory)!important;border-color:var(--ivory)!important;color:#1b1f1d;position:relative}
+.cells button.done b{color:var(--felt)}
+.cells button.done small{opacity:.6}
+.cells button.done b{margin-right:10px}
+.cells button.done::after{content:"✓";position:absolute;top:4px;right:7px;font-size:11px;font-weight:700;color:var(--felt3)}
+.cells button.done.xx{background:#f6efddcc!important}
+.cells button.done.xx b{color:var(--red);font-size:14px;font-weight:700}
+.cells button.done .die{box-shadow:0 1px 0 #c9bfa5,0 1px 3px #0003;outline:1px solid #0000001a}
+.tn .plc{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px}
+.tn .plc svg{width:18px;height:18px}
+.plist{display:grid;gap:6px}
+.pr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 12px}
+.pr.on{outline:2px solid var(--red)}
+.pr .pos{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--card)}
+.pr:first-child .pos{background:var(--red);color:#fff}
+.pr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr small{color:var(--mute);font-size:13px}
+.pr .tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
+.pr .pts{text-align:right;white-space:nowrap}
+.pr .pts b{font-size:24px;font-weight:800}
+.pr .pts small{display:block}
+.g th.c button{display:flex!important;align-items:center;gap:8px}
+.g th.c .ci{width:34px;justify-content:center}
+@media (max-width:430px){.g th.c small{display:none}.g th.c .q{display:none}}
 .sheetv{background:#00000026;border:2px solid var(--chalk);border-radius:16px;padding:8px;overflow-x:auto;margin-top:14px}
 table.g{border-collapse:collapse;width:100%;min-width:280px}
 .g th,.g td{border-bottom:1px dashed var(--chalk);padding:0;text-align:center}
@@ -290,7 +317,7 @@ a.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 1
   <div class="group">
    <button type="button" class="row" data-go="backup"><span class="ico" style="background:#2f7fd1"><svg class="ic"><use href="#i-cloud"/></svg></span><span class="tx"><b>Backup e compartilhamento</b><small id="bkSum"></small></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
   </div>
-  <p class="about">Placar de Bozó 2.1<br><a href="https://github.com/SchmittBR/boz-" target="_blank" rel="noopener">Código e documentação no GitHub</a></p>
+  <p class="about">Placar de Bozó 2.2<br><a href="https://github.com/SchmittBR/boz-" target="_blank" rel="noopener">Código e documentação no GitHub</a></p>
  </div></div>
 </section>
 
@@ -346,7 +373,7 @@ a.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 1
 .box .ex p{margin:0 0 6px;color:var(--ink);font-size:15px}
 .box .ex p.eg{margin:0;color:var(--mute);font-size:14px}
 .box textarea{width:100%;min-height:140px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:14px}
-@media (orientation:landscape) and (max-height:520px){:root{--tab:50px}.tabs button{flex-direction:row;gap:6px;font-size:13px}.acts{padding:4px 12px}.acts button{min-height:38px}body.hasacts{padding-bottom:calc(var(--tab) + 48px)}.toast{bottom:calc(var(--tab) + 54px)}}
+@media (orientation:landscape) and (max-height:520px){:root{--tab:50px}.tabs button{flex-direction:row;gap:6px;font-size:13px}.acts{padding:4px 12px}.acts button{min-height:38px}body.hasacts{padding-bottom:calc(var(--tab) + 48px)}.toast{bottom:calc(var(--tab) + 54px)}.tabs .live{position:static;margin:0 0 14px -4px;align-self:center}}
 </style>
 <div class="acts" id="acts" hidden aria-label="Ações da partida">
  <button type="button" id="bUndo"><svg class="ic"><use href="#i-undo"/></svg>Desfazer</button>
@@ -437,6 +464,8 @@ function expl(k){
   gen:['Os cinco dados com o mesmo número.',`Exemplo: 4-4-4-4-4. Vale ${b}. ${C.genWins?'De boca, ganha a partida na hora.':`De boca, vale ${bb}.`}`]}[k];
 }
 const EXD={a1:[1,1,1,4,6],a2:[2,2,5,5,6],a3:[3,3,3,2,6],a4:[4,4,1,2,3],a5:[5,5,5,5,1],a6:[6,6,6,2,3],full:[3,3,3,5,5],seg:[2,3,4,5,6],quad:[6,6,6,6,2],gen:[4,4,4,4,4]};
+const EXI={full:[3,3,5],seg:[2,3,4],quad:[6,6,6,6],gen:[5,5,5,5,5]};
+const casaIc=(k,s)=>{const f=(ROWS.find(x=>x[0]===k)||[])[2];return`<span class="ci" aria-hidden="true">${f?die(f,s):`<span class="stk" style="--s:${Math.round(s*.72)}px">${EXI[k].map(v=>die(v,Math.round(s*.72))).join('')}</span>`}</span>`};
 const exHtml=k=>{const[a,b]=expl(k);return`<div class="ex"><p>${a}</p><p class="eg">${b}</p></div>`};
 function scoreDice(k,d,bc){
  const c=[0,0,0,0,0,0,0];d.forEach(v=>c[v]++);
@@ -501,25 +530,30 @@ function render(){
 function renderTurn(){
  const p=G.t,full=dice.length===5;
  const free=ROWS.filter(([k])=>G.s[p][k]===undefined);
- const vals=free.map(([k])=>full?scoreDice(k,dice,boca):null);
- const num=vals.map(x=>x==='boca'?999:x||0),mx=full?Math.max(...num):0;
+ const fv={};free.forEach(([k])=>fv[k]=full?scoreDice(k,dice,boca):null);
+ const nums=Object.values(fv).map(x=>x==='boca'?999:x||0),mx=full&&nums.length?Math.max(...nums):0;
  let nx=(p+1)%G.p.length,c=0;while(isFull(nx)&&c<G.p.length){nx=(nx+1)%G.p.length;c++}
- let h=`<div class="tn"><h2>${esc(G.p[p])}</h2><span>${total(p)} pontos · ${10-free.length}/10</span></div>${G.p.length>1&&nx!==p?`<p class="next">Depois: ${esc(G.p[nx])}</p>`:''}
+ let h=`<div class="tn"><h2>${esc(G.p[p])}</h2><button type="button" class="sm plc" id="bPlacar">${ic('trophy')}Placar</button></div>
+ <p class="next">${total(p)} pontos · ${10-free.length}/10 casas${G.p.length>1&&nx!==p?` · depois: ${esc(G.p[nx])}`:''}</p>
  <div class="tray"><div class="slots">${[0,1,2,3,4].map(i=>dice[i]?`<button type="button" data-rmd="${i}" aria-label="Tirar dado ${dice[i]}">${die(dice[i],52)}</button>`:`<span class="emp">${i===dice.length?'dado':''}</span>`).join('')}</div>
  <div class="keys">${[1,2,3,4,5,6].map(f=>`<button type="button" data-add="${f}" aria-label="Dado ${f}" ${full?'disabled':''}>${die(f,30)}</button>`).join('')}</div>
- <div class="trow"><span class="hint">${full?'Toque na casa para marcar.':'Toque nos dados que caíram e veja quanto vale cada casa.'}</span><button type="button" class="tog sm" id="bBoca" aria-pressed="${boca}">De boca</button>${dice.length?'<button type="button" class="sm" id="bClr">Limpar</button>':''}</div></div>
- <div class="cells">${free.map(([k,l],i)=>{const x=vals[i];
-  const lab=x==null?'':x==='boca'?'Vence!':x?x:'0 · riscar';
-  return`<button type="button" data-cell="${k}" class="${full&&num[i]===mx&&mx>0?'best':''} ${full&&!x?'zero':''}"><span>${l}<small>${hint(k)||'soma dos '+ROWS.find(y=>y[0]===k)[2]}</small></span><b>${lab}</b></button>`}).join('')}</div>`;
- const fl=ROWS.filter(([k])=>G.s[p][k]!==undefined);
- if(fl.length)h+=`<div class="donec">Já marcadas: ${fl.map(([k,l])=>`<span>${l} ${G.s[p][k]==='X'?'riscado':G.s[p][k]}</span>`).join('')}</div>`;
+ <div class="trow"><span class="hint">${full?'Toque numa casa livre para marcar.':'Toque nos dados que caíram e veja quanto vale cada casa.'}</span><button type="button" class="tog sm" id="bBoca" aria-pressed="${boca}">De boca</button>${dice.length?'<button type="button" class="sm" id="bClr">Limpar</button>':''}</div></div>
+ <div class="cells">${ROWS.map(([k,l])=>{const v=G.s[p][k],sub=hint(k)||'soma dos '+ROWS.find(y=>y[0]===k)[2];
+  if(v!==undefined)return`<button type="button" data-cell="${k}" class="done ${v==='X'?'xx':''}" aria-label="${l}: ${v==='X'?'riscado':v+' pontos'}. Toque para corrigir">${casaIc(k,24)}<span class="cl">${l}<small>${sub}</small></span><b>${v==='X'?'riscado':v}</b></button>`;
+  const x=fv[k],lab=x==null?'':x==='boca'?'Vence!':x?x:'0 · riscar',n=x==='boca'?999:x||0;
+  return`<button type="button" data-cell="${k}" class="${full&&n===mx&&mx>0?'best':''} ${full&&!x?'zero':''}">${casaIc(k,24)}<span class="cl">${l}<small>${sub}</small></span><b>${lab}</b></button>`}).join('')}</div>`;
  $('vTurn').innerHTML=h;
+}
+function placar(){
+ const fin=done(),r=G.p.map((n,i)=>({n,i,v:total(i),c:ROWS.filter(([k])=>G.s[i][k]!==undefined).length})).sort((a,b)=>b.v-a.v||b.c-a.c),lead=r[0].v;
+ const left=G.p.reduce((t,_,i)=>t+ROWS.filter(([k])=>G.s[i][k]===undefined).length,0);
+ sheet(`<h3>Placar</h3><p>${fin?'Partida terminada.':`Faltam ${plural(left,'jogada')} para terminar.`}</p><div class="plist">${r.map((x,j)=>`<div class="pr ${x.i===G.t&&!fin?'on':''}"><span class="pos">${j+1}</span><span><b>${esc(x.n)}${x.i===G.t&&!fin?'<span class="tag">na vez</span>':''}</b><small>${x.c}/10 casas</small></span><span class="pts"><b>${x.v}</b><small>${j&&x.v<lead?'−'+(lead-x.v):j?'empatado':'líder'}</small></span></div>`).join('')}</div><div class="brow"><button type="button" id="plTab">Ver tabela</button><button type="button" data-close>Fechar</button></div>`);
 }
 function renderTab(){
  const fin=done();
  let h='<thead><tr><th></th>'+G.p.map((n,i)=>`<th class="${i===G.t&&!fin?'on':''}">${esc(n)}</th>`).join('')+'</tr></thead><tbody>';
  for(const [k,l] of ROWS){
-  h+=`<tr><th class="c"><button type="button" data-ex="${k}" aria-label="Como funciona: ${l}">${l}<span class="q" aria-hidden="true">?</span>${hint(k)?`<small>${hint(k)}</small>`:''}</button></th>`;
+  h+=`<tr><th class="c"><button type="button" data-ex="${k}" aria-label="Como funciona: ${l}">${casaIc(k,18)}<span class="lt">${l}<span class="q" aria-hidden="true">?</span>${hint(k)?`<small>${hint(k)}</small>`:''}</span></button></th>`;
   G.p.forEach((_,i)=>{const v=G.s[i][k];
    h+=`<td class="${i===G.t&&!fin?'on':''}"><button type="button" data-p="${i}" data-k="${k}" class="${v==='X'?'x':''}" aria-label="${esc(G.p[i])}, ${l}">${v===undefined?'':v==='X'?'riscado':v}</button></td>`});
   h+='</tr>';
@@ -723,12 +757,19 @@ $('vTurn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(d.rmd!=null){dice.splice(+d.rmd,1);renderTurn();return}
  if(b.id==='bBoca'){boca=!boca;renderTurn();return}
  if(b.id==='bClr'){dice=[];boca=false;renderTurn();return}
- if(d.cell){if(dice.length===5){const v=scoreDice(d.cell,dice,boca);setCell(G.t,d.cell,v===0?'X':v)}else pick(G.t,d.cell)}
+ if(b.id==='bPlacar'){placar();return}
+ if(d.cell){if(G.s[G.t][d.cell]!==undefined){pick(G.t,d.cell);return}if(dice.length===5){const v=scoreDice(d.cell,dice,boca);setCell(G.t,d.cell,v===0?'X':v)}else pick(G.t,d.cell)}
 });
 $('grid').addEventListener('click',e=>{
  const x=e.target.closest('button[data-ex]');
  if(x){const k=x.dataset.ex,r=ROWS.find(y=>y[0]===k);sheet(`<h3>${r[1]}</h3>${exHtml(k)}<p>Se não der para marcar nada na sua vez, você pode riscar uma casa: ela fica valendo 0.</p><div class="brow"><button type="button" data-close>Entendi</button></div>`);return}
- const b=e.target.closest('button[data-k]');if(b&&G.winBoca==null)pick(+b.dataset.p,b.dataset.k)});
+ const b=e.target.closest('button[data-k]');if(!b||G.winBoca!=null)return;
+ const p=+b.dataset.p,k=b.dataset.k;
+ if(p!==G.t&&G.s[p][k]===undefined&&!done()){
+  const l=ROWS.find(y=>y[0]===k)[1],curFree=G.s[G.t][k]===undefined;buzz(true);
+  sheet(`<h3>Não é a vez de ${esc(G.p[p])}</h3><p>Agora é a vez de <b>${esc(G.p[G.t])}</b>. Marcar ${l} para ${esc(G.p[p])} mesmo assim? A vez não muda.</p><div class="brow">${curFree?`<button type="button" class="pri" id="toCur" data-k="${k}">Marcar para ${esc(G.p[G.t])}</button>`:''}<button type="button" id="toOther" data-p="${p}" data-k="${k}">Marcar para ${esc(G.p[p])}</button></div><div class="brow"><button type="button" data-close>Cancelar</button></div>`);
+  return}
+ pick(p,k)});
 $('win').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='bTb'){const s=standings();sheet(`<h3>Desempate no dado</h3><p>Cada um joga um dado. Quem tirar o maior número vence. Se empatar de novo, joguem outra vez.</p><div class="opts">${s.grp.map(x=>`<button type="button" data-tbw="${x.i}"><b>${esc(x.n)}</b><br><small>ganhou</small></button>`).join('')}</div><div class="brow"><button type="button" data-close>Cancelar</button></div>`)}
  if(b.id==='bRev')save(true);
@@ -776,6 +817,9 @@ $('box').addEventListener('click',async e=>{
  const o=$('box').querySelector('.opts[data-k]');
  if(o&&d.v){close();setCell(+o.dataset.p,o.dataset.k,d.v);return}
  if(d.tbw!=null){G.tbWin=+d.tbw;saveG();close();render();buzz(true);return}
+ if(b.id==='toCur'){pick(G.t,d.k);return}
+ if(b.id==='toOther'){pick(+d.p,d.k);return}
+ if(b.id==='plTab'){close();pref.view='tab';savePref();render();return}
  if(b.id==='cpM'){toast(await copy(d.t)?'Resultado copiado.':'Não foi possível copiar.');return}
  if(b.id==='qYes'){sel=G.p.slice();saveSel();G=null;saveG();wake(false);close();render();return}
  if(b.id==='rmYes'){const i=+d.i,n=P[i];P.splice(i,1);sel=sel.filter(x=>x!==n);if(!P.length)editR=false;saveSel();close();renderSetup();persist();return}

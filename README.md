@@ -27,7 +27,10 @@ O Placar de Bozó substitui o papel e a caneta na mesa de jogo. Ele é um **PWA*
 **Partida**
 - Jogadores salvos: escolha quem joga em cada partida (de 1 a 8 jogadores).
 - Ordem das jogadas ajustável, com setas, ou sorteada.
-- **Modo Vez**: tela do jogador da vez. Você toca nos 5 dados que caíram e o app calcula quanto vale cada casa livre e destaca a melhor opção.
+- **Modo Vez**: tela do jogador da vez. Você toca nos 5 dados que caíram e o app calcula quanto vale cada casa livre e destaca a melhor opção. As casas já marcadas ficam destacadas com a pontuação e podem ser corrigidas.
+- **Placar** ao vivo no topo do modo Vez, com a classificação e a diferença para o líder.
+- Ícones de dados em cada casa, para reconhecer de relance.
+- Aviso ao marcar ponto para quem não está na vez.
 - **Modo Tabela**: a planilha completa de todos os jogadores, para conferir ou corrigir qualquer casa.
 - Com o celular deitado, a tabela aparece completa e compacta.
 - "Desfazer" na barra inferior e num aviso de 5 segundos depois de cada jogada.
