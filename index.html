@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e4a37">
+<title>Placar de Bozó</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bozó">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de bar entre amigos, direto e caloroso
+   IDEA: a tabela do bozó riscada a giz sobre o pano verde
+   PICTURE: os dados de marfim e a jogada da vez, grandes
+   COLOUR and TYPE: pano verde, marfim, vermelho do dado; Rubik
+   LAYOUT: jogada no topo, barra de ações sob o polegar */
+:root{color-scheme:light dark;--felt:#0e4a37;--felt2:#0a3829;--felt3:#13604a;--ivory:#f6efdd;--red:#d8352a;--chalk:#ffffff30;--bg:light-dark(#f3f1ea,#0b1310);--card:light-dark(#fff,#16201c);--ink:light-dark(#1b1f1d,#ecebe4);--mute:light-dark(#5d655f,#9aa59e);--line:light-dark(#dcd8cc,#2a3530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.hc{--felt:#000;--felt2:#000;--felt3:#000;--ivory:#fff;--red:#ff3b30;--chalk:#ffffffa0;--mute:light-dark(#222,#ddd);--line:light-dark(#555,#aaa)}
+html.big body{zoom:1.18}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,sans-serif;overflow-x:clip}
+body.ingame{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pri{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important;font-weight:700}
+.band{padding:clamp(16px,4vw,44px) max(4vw,14px,env(safe-area-inset-left))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+.die{width:var(--s,30px);height:var(--s,30px);border-radius:calc(var(--s,30px)*.22);background:var(--ivory);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s,30px)*.14);box-shadow:0 3px 0 #c9bfa5,0 6px 10px #0005;flex:none}
+.die i{width:calc(var(--s,30px)*.2);height:calc(var(--s,30px)*.2);border-radius:50%;background:#222;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}.die.f1 i.on{background:var(--red)}
+[hidden]{display:none!important}
+.vh{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<label id="hap" class="vh" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+
+<style>
+.top{background:radial-gradient(120% 90% at 30% 0%,var(--felt3),var(--felt) 55%,var(--felt2));color:var(--ivory);padding-top:max(16px,env(safe-area-inset-top))}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.head h1{font-size:clamp(26px,6vw,44px);font-weight:800;flex:1}
+.dice{display:flex;gap:6px}
+.top button{background:#ffffff14;border-color:#ffffff40;color:var(--ivory)}
+.panel{background:#00000026;border:2px solid var(--chalk);border-radius:16px;padding:14px}
+.panel h2{font-size:24px;margin-bottom:12px}
+.lb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;font-weight:700;font-size:15px}
+.lb.first{margin-top:0}
+.sm{min-height:36px!important;font-size:13px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{display:inline-flex;border-radius:999px;border:1px solid #ffffff50;overflow:hidden}
+.chip button{border:0;border-radius:0;background:transparent!important;min-height:42px}
+.chip.on{background:var(--ivory);border-color:var(--ivory)}
+.chip.on button{color:#1b1f1d!important;font-weight:700}
+.chip .rm{padding:0 12px;background:var(--red)!important;color:#fff!important}
+.none{opacity:.75;font-size:14px}
+.pl{display:flex;gap:8px}
+.pl input{flex:1;min-height:44px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:var(--ivory);padding:0 12px;font-size:16px}
+.pl input::placeholder{color:#ffffffa0}
+.ord{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ord li{display:flex;align-items:center;gap:6px;background:#ffffff12;border-radius:10px;padding:4px 4px 4px 10px}
+.ord li.none{background:none;padding:6px 0}
+.num{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;flex:none}
+.nm{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord button{min-width:44px;padding:0;background:transparent!important}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.note{font-size:13px;opacity:.8;margin:10px 0 0}
+</style>
+<section class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div class="dice" aria-hidden="true" id="logo"></div>
+   <h1>Placar de Bozó</h1>
+   <button id="bSet" type="button">Ajustes</button>
+  </div>
+
+  <div id="setup" class="panel">
+   <h2>Nova partida</h2>
+   <div class="lb first"><span>Jogadores salvos</span><button id="bEditR" type="button" class="sm">Editar lista</button></div>
+   <div id="roster" class="chips"></div>
+   <form id="fAdd" class="pl"><input id="nName" placeholder="Nome do novo jogador" maxlength="20" aria-label="Nome do novo jogador" autocomplete="off" enterkeyhint="done"><button type="submit">Adicionar</button></form>
+   <div class="lb"><span>Ordem das jogadas</span><button id="bShuf" type="button" class="sm">Sortear ordem</button></div>
+   <ol id="order" class="ord"></ol>
+   <div class="bar"><span id="cnt" style="flex:1;opacity:.85"></span><button id="bStart" class="pri" type="button">Começar</button></div>
+   <p class="note">Toque num nome para colocar ou tirar da partida (até 8). Use as setas para mudar a ordem.</p>
+  </div>
+
+<style>
+.turn .tn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.turn .tn h2{font-size:clamp(28px,8vw,40px);font-weight:800;flex:1;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.turn .tn span{font-size:16px;opacity:.85;white-space:nowrap}
+.tray{background:#00000030;border-radius:14px;padding:12px;margin-bottom:12px}
+.slots{display:flex;gap:10px;justify-content:center;margin-bottom:12px;min-height:56px}
+.slots button{all:unset;cursor:pointer;border-radius:12px}
+.slots .emp{width:52px;height:52px;border-radius:12px;border:2px dashed #ffffff50;display:grid;place-items:center;font-size:13px;opacity:.7}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.keys button{min-height:54px;padding:0;display:grid;place-items:center;background:#ffffff10!important}
+.trow{display:flex;gap:8px;margin-top:10px;align-items:center}
+.trow .hint{flex:1;font-size:13px;opacity:.8}
+.tog[aria-pressed=true]{background:var(--ivory)!important;color:#1b1f1d!important;font-weight:700}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cells button{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:58px;text-align:left;background:#ffffff12!important;border-color:#ffffff30!important}
+.cells button b{font-size:22px;font-weight:800;white-space:nowrap}
+.cells button small{display:block;font-size:12px;opacity:.7}
+.cells button.best{border:2px solid var(--ivory)!important;background:#ffffff26!important}
+.cells button.zero b{font-size:14px;opacity:.75;font-weight:500}
+.donec{margin-top:12px;font-size:14px;opacity:.85}
+.donec span{white-space:nowrap;margin-right:12px}
+.sheetv{background:#00000026;border:2px solid var(--chalk);border-radius:16px;padding:8px;overflow-x:auto}
+table.g{border-collapse:collapse;width:100%;min-width:280px}
+.g th,.g td{border-bottom:1px dashed var(--chalk);padding:0;text-align:center}
+.g th.c{text-align:left;padding:6px;font-weight:500;white-space:nowrap;font-size:15px}
+.g th.c button{all:unset;cursor:pointer;display:block;width:100%}
+.g th.c small{display:block;opacity:.65;font-size:12px;font-weight:400}
+.q{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid #ffffff80;font-size:11px;margin-left:6px;vertical-align:2px}
+.g thead th{padding:6px 4px 10px;font-size:15px;font-weight:700;border-bottom:2px solid var(--chalk);max-width:90px;overflow:hidden;text-overflow:ellipsis}
+.g thead th.on{color:#fff;background:var(--red);border-radius:10px 10px 0 0}
+.g td button{width:100%;min-height:44px;border:0!important;border-radius:0;background:transparent!important;font-size:19px;font-weight:700;padding:0 4px}
+.g td.on button{background:#ffffff12!important}
+.g td button.x{color:#ffb4ac!important;font-size:14px}
+.g tr.tot td,.g tr.tot th{border-bottom:0;border-top:2px solid var(--chalk);font-size:22px;font-weight:800;padding:10px 4px}
+#game{display:flex;flex-direction:column}
+.win{order:-1;background:var(--ivory);color:#1b1f1d;border-radius:14px;padding:16px;margin-bottom:14px}
+.win h2{font-size:26px;margin-bottom:4px}
+.win .why{color:#5d655f;font-size:14px;margin:0 0 8px}
+.win ol{margin:0 0 4px;padding-left:22px}
+.win li{padding:2px 0}
+.win button,.win a.btn{background:#fff!important;border:1px solid #d8d0bb!important;color:#1b1f1d!important}
+.win .tb{background:#1b1f1d!important;color:#fff!important;width:100%;margin-top:8px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:500}
+@media (orientation:landscape) and (max-height:520px){
+ .top{padding-top:8px}.head{display:none}
+ .g td button{min-height:32px;font-size:16px}.g th.c{padding:2px 6px;font-size:13px}.g th.c small{display:none}
+ .g thead th{padding:4px}.g tr.tot td,.g tr.tot th{font-size:18px;padding:4px}
+}
+</style>
+  <div id="game" hidden>
+   <div id="vTurn" class="turn"></div>
+   <div id="vTab"><div class="sheetv"><table class="g" id="grid"></table></div></div>
+   <div id="win" class="win" hidden></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.hist h2{font-size:28px;margin-bottom:6px}
+.hist h3{font-size:19px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.rk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rk b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk span{color:var(--mute);font-size:14px}
+.rk .n{font-size:30px;font-weight:800;color:var(--red);line-height:1.1}
+.rk em{font-style:normal;display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.match{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.match .d{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;margin-bottom:6px;flex-wrap:wrap;align-items:center}
+.match .d button{min-height:34px;font-size:13px;padding:0 10px}
+.match ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.match li{white-space:nowrap}
+.match li.w{font-weight:700}
+.match li.w::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+.empty{color:var(--mute);border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.warn{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band hist">
+ <div class="wrap">
+  <h2>Histórico</h2>
+  <p class="sub" id="hsub"></p>
+  <div class="grid3" id="rank"></div>
+  <div id="recs"></div>
+  <div id="hlist" style="margin-top:18px"></div>
+  <h3>Backup</h3>
+  <div class="tools">
+   <button type="button" id="bExp">Exportar arquivo</button>
+   <button type="button" id="bCopyB">Copiar backup</button>
+   <label class="btn" style="border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;cursor:pointer">Importar arquivo<input type="file" id="fImp" accept=".json,application/json" class="vh"></label>
+   <button type="button" id="bPaste">Colar backup</button>
+  </div>
+  <p class="warn" id="warn"></p>
+ </div>
+</section>
+
+<style>
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--felt2);border-top:1px solid #ffffff25;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:none;gap:8px;color:var(--ivory)}
+body.ingame .bbar{display:flex}
+.bbar button{flex:1;background:#ffffff14;border-color:#ffffff35;color:var(--ivory);min-height:50px;font-weight:500}
+.seg{display:flex;flex:1.6;border:1px solid #ffffff35;border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--ivory);color:#1b1f1d;font-weight:700}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;background:#1b1f1d;color:#fff;border-radius:12px;padding:6px 6px 6px 14px;display:flex;gap:10px;align-items:center;width:min(440px,calc(100% - 24px));opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast span{flex:1;font-size:15px}
+.toast button{background:var(--ivory);color:#1b1f1d;border:0;font-weight:700}
+.sh{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sh.show{display:flex}
+.box{background:var(--card);width:min(520px,100%);max-height:88vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.box h3{margin:0 0 6px;font-size:22px}
+.box p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.opts button{min-height:56px;font-weight:500}
+.opts button b{font-size:18px}
+.opts .x{color:var(--red)}
+.box .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.box .row>*{flex:1}
+.ex{background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.box .ex p{margin:0 0 6px;color:var(--ink);font-size:15px}
+.box .ex p.eg{margin:0;color:var(--mute);font-size:14px}
+.cfg label,.cfg .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cfg h4{margin:16px 0 4px;font-size:15px}
+.cfg input[type=number]{width:84px;min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px;text-align:right}
+.cfg input[type=checkbox]{width:26px;height:26px;accent-color:var(--red);flex:none}
+.cfg .it span{flex:1}
+.cfg .it button{min-width:44px;padding:0}
+.box textarea{width:100%;min-height:140px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:14px}
+.menu{display:grid;gap:8px}
+.menu button{text-align:left;min-height:52px}
+@media (orientation:landscape) and (max-height:520px){.bbar{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}.bbar button{min-height:40px}body.ingame{padding-bottom:56px}.toast{bottom:56px}}
+</style>
+<nav class="bbar" id="bbar" aria-label="Ações da partida">
+ <button type="button" id="bUndo">Desfazer</button>
+ <div class="seg" role="group" aria-label="Visualização"><button type="button" id="vbTurn" aria-pressed="true">Vez</button><button type="button" id="vbTab" aria-pressed="false">Tabela</button></div>
+ <button type="button" id="bMore">Mais</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastU">Desfazer</button></div>
+<div class="sh" id="sh" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+
+<script id="data" type="application/json">{"history":[],"players":[],"cfg":{"full":20,"seg":30,"quad":40,"gen":50,"boca":5,"genWins":true}}</script>
+<script>
+{
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/^<html[^>]*>/,'<html lang="pt-BR">');
+let DATA=JSON.parse(document.getElementById('data').textContent);
+const DEF={full:20,seg:30,quad:40,gen:50,boca:5,genWins:true,tb:[{k:'riscos',on:true},{k:'jogos',on:true}],dado:true};
+const norm=()=>{DATA.cfg=Object.assign({},DEF,DATA.cfg||{});if(!Array.isArray(DATA.history))DATA.history=[];if(!Array.isArray(DATA.players))DATA.players=[...new Set(DATA.history.flatMap(m=>m.sc.map(s=>s.n)))]};
+norm();
+let C=DATA.cfg,P=DATA.players;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROWS=[['a1','Ás',1],['a2','Duque',2],['a3','Terno',3],['a4','Quadra',4],['a5','Quina',5],['a6','Sena',6],['full','Full'],['seg','Seguida'],['quad','Quadrada'],['gen','General']];
+const JOGOS=['full','seg','quad','gen'];
+const TBN={riscos:'Menos casas riscadas',jogos:'Mais pontos nos jogos (Full a General)'};
+const hint=k=>({full:'trinca + par',seg:'1‑5 ou 2‑6',quad:'4 iguais',gen:'5 iguais'}[k]||'');
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=(f,s)=>`<span class="die f${f}" style="--s:${s}px">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${PIPS[f].includes(i)?'on':''}"></i>`).join('')}</span>`;
+$('logo').innerHTML=die(5,30)+die(1,30);
+
+let G=null,sel=[],editR=false,art=null,dl=null,dice=[],boca=false,wl=null,lastUndo=null;
+const LSG='bozo-partida',LSS='bozo-sel',LSP='bozo-prefs',LSD='bozo-dados';
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+G=lsGet(LSG,null);sel=lsGet(LSS,[]).filter(n=>P.includes(n));
+let pref=Object.assign({view:'turn',big:false,hc:false,wake:false},lsGet(LSP,{}));
+const applyPref=()=>{const h=document.documentElement.classList;h.toggle('big',pref.big);h.toggle('hc',pref.hc)};
+applyPref();
+const saveG=()=>lsSet(LSG,G),saveSel=()=>lsSet(LSS,sel),savePref=()=>lsSet(LSP,pref);
+const land=matchMedia('(orientation:landscape) and (max-height:520px)');
+
+function buzz(strong){
+ try{if(navigator.vibrate){navigator.vibrate(strong?[40,40,80]:25);return}}catch(e){}
+ try{const h=$('hap');h.click();if(strong)setTimeout(()=>h.click(),120)}catch(e){}
+}
+let tt=0;
+function toast(t,undo){$('toastT').textContent=t;$('toastU').hidden=!undo;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),undo?5000:2600)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+
+/* ---------- regras e pontos ---------- */
+function expl(k){
+ const f=(ROWS.find(x=>x[0]===k)||[])[2];
+ if(f)return[`Some só os dados que caírem com o ${f}. Os outros não contam.`,`Exemplo: ${f}-${f}-${f}-2-${f===6?5:6} tem três dados com ${f}, então vale ${3*f}. O máximo é ${5*f}.`];
+ const b=C[k],bb=b+C.boca;
+ return{full:['Três dados iguais e mais dois iguais entre si, ao mesmo tempo.',`Exemplo: 3-3-3-5-5. Vale ${b}, ou ${bb} se sair de boca (na primeira jogada).`],
+  seg:['Cinco números em sequência: 1-2-3-4-5 ou 2-3-4-5-6.',`A ordem em que caem não importa. Vale ${b}, ou ${bb} de boca.`],
+  quad:['Quatro dados com o mesmo número. O quinto pode ser qualquer um.',`Exemplo: 6-6-6-6-2. Vale ${b}, ou ${bb} de boca.`],
+  gen:['Os cinco dados com o mesmo número.',`Exemplo: 4-4-4-4-4. Vale ${b}. ${C.genWins?'De boca, ganha a partida na hora.':`De boca, vale ${bb}.`}`]}[k];
+}
+const exHtml=k=>{const[a,b]=expl(k);return`<div class="ex"><p>${a}</p><p class="eg">${b}</p></div>`};
+function scoreDice(k,d,bc){
+ const c=[0,0,0,0,0,0,0];d.forEach(v=>c[v]++);
+ const f=(ROWS.find(x=>x[0]===k)||[])[2];if(f)return c[f]*f;
+ const cs=c.slice(1).filter(Boolean).sort((a,b)=>b-a),u=[...new Set(d)].sort().join('');
+ const ok={full:cs[0]===3&&cs[1]===2,seg:u==='12345'||u==='23456',quad:cs[0]>=4,gen:cs[0]===5}[k];
+ if(!ok)return 0;
+ if(k==='gen'&&bc&&C.genWins)return'boca';
+ return C[k]+(bc?C.boca:0);
+}
+const cellVal=v=>typeof v==='number'?v:0;
+const total=p=>ROWS.reduce((t,[k])=>t+cellVal(G.s[p][k]),0);
+const isFull=p=>ROWS.every(([k])=>G.s[p][k]!==undefined);
+const done=()=>G&&(G.winBoca!=null||G.p.every((_,i)=>isFull(i)));
+
+function standings(){
+ const r=G.p.map((n,i)=>({n,i,v:total(i),x:ROWS.filter(([k])=>G.s[i][k]==='X').length,j:JOGOS.reduce((t,k)=>t+cellVal(G.s[i][k]),0),g:cellVal(G.s[i].gen)>0?1:0}));
+ const key={riscos:(a,b)=>a.x-b.x,jogos:(a,b)=>b.j-a.j};
+ const act=C.tb.filter(t=>t.on&&key[t.k]);
+ const cmp=(a,b)=>b.v-a.v||act.reduce((s,t)=>s||key[t.k](a,b),0);
+ r.sort(cmp);
+ const top=w=>{const i=r.findIndex(x=>x.i===w);r.unshift(...r.splice(i,1))};
+ if(G.winBoca!=null){top(G.winBoca);return{r,win:[G.winBoca],why:'General de boca'}}
+ const grp=r.filter(x=>cmp(x,r[0])===0);
+ if(grp.length>1){
+  if(C.dado&&G.tbWin!=null&&grp.some(x=>x.i===G.tbWin)){top(G.tbWin);return{r,win:[G.tbWin],why:'Desempate no dado'}}
+  return{r,win:grp.map(x=>x.i),why:C.dado?'Empate. Decidam no dado.':'Empate',needDice:C.dado,grp}
+ }
+ let why='';
+ if(r[1]&&r[1].v===r[0].v){const t=act.find(t=>key[t.k](r[0],r[1])!==0);if(t)why='Desempate: '+TBN[t.k].toLowerCase()}
+ return{r,win:[r[0].i],why};
+}
+
+/* ---------- configuração da partida ---------- */
+function renderSetup(){
+ $('roster').innerHTML=P.length?P.map((n,i)=>{const on=sel.includes(n);
+  return`<span class="chip ${on?'on':''}"><button type="button" data-t="${i}" aria-pressed="${on}">${esc(n)}</button>${editR?`<button type="button" class="rm" data-rm="${i}" aria-label="Excluir ${esc(n)}">✕</button>`:''}</span>`}).join('')
+  :'<span class="none">Nenhum jogador salvo. Adicione o primeiro abaixo.</span>';
+ $('bEditR').textContent=editR?'Pronto':'Editar lista';$('bEditR').hidden=!P.length;
+ $('order').innerHTML=sel.length?sel.map((n,i)=>`<li><span class="num">${i+1}</span><span class="nm">${esc(n)}</span><button type="button" data-up="${i}" ${i?'':'disabled'} aria-label="Subir ${esc(n)}">↑</button><button type="button" data-dn="${i}" ${i<sel.length-1?'':'disabled'} aria-label="Descer ${esc(n)}">↓</button><button type="button" data-out="${i}" aria-label="Tirar ${esc(n)} da partida">✕</button></li>`).join('')
+  :'<li class="none">Escolha quem vai jogar tocando nos nomes acima.</li>';
+ $('bShuf').hidden=sel.length<2;
+ $('cnt').textContent=sel.length?`${sel.length} jogador${sel.length>1?'es':''}`:'';
+ $('bStart').disabled=!sel.length;
+}
+function newGame(order){G={p:order.slice(),s:order.map(()=>({})),t:0,log:[],start:Date.now(),winBoca:null,tbWin:null};dice=[];boca=false;saveG();if(pref.wake)wake(true)}
+
+/* ---------- partida ---------- */
+const view=()=>land.matches||done()?'tab':pref.view;
+function render(){
+ $('setup').hidden=!!G;$('game').hidden=!G;$('bSet').hidden=!!G;
+ document.body.classList.toggle('ingame',!!G);
+ if(!G){renderSetup();return}
+ const v=view(),fin=done();
+ $('vTurn').hidden=v!=='turn';$('vTab').hidden=v!=='tab';
+ $('vbTurn').setAttribute('aria-pressed',v==='turn');$('vbTab').setAttribute('aria-pressed',v==='tab');
+ $('vbTurn').disabled=fin||land.matches;
+ $('bUndo').disabled=!G.log.length;
+ if(v==='turn')renderTurn();else renderTab();
+ renderWin();
+}
+function renderTurn(){
+ const p=G.t,full=dice.length===5;
+ const free=ROWS.filter(([k])=>G.s[p][k]===undefined);
+ const vals=free.map(([k])=>full?scoreDice(k,dice,boca):null);
+ const num=vals.map(x=>x==='boca'?999:x||0),mx=full?Math.max(...num):0;
+ let h=`<div class="tn"><h2>${esc(G.p[p])}</h2><span>${total(p)} pontos · ${10-free.length}/10 casas</span></div>
+ <div class="tray"><div class="slots" id="slots">${[0,1,2,3,4].map(i=>dice[i]?`<button type="button" data-rmd="${i}" aria-label="Tirar dado ${dice[i]}">${die(dice[i],52)}</button>`:`<span class="emp">${i===dice.length?'dado':''}</span>`).join('')}</div>
+ <div class="keys">${[1,2,3,4,5,6].map(f=>`<button type="button" data-add="${f}" aria-label="Dado ${f}" ${full?'disabled':''}>${die(f,30)}</button>`).join('')}</div>
+ <div class="trow"><span class="hint">${full?'Toque na casa para marcar.':'Toque nos dados que caíram para ver quanto vale cada casa.'}</span><button type="button" class="tog sm" id="bBoca" aria-pressed="${boca}">De boca</button>${dice.length?'<button type="button" class="sm" id="bClr">Limpar</button>':''}</div></div>
+ <div class="cells">${free.map(([k,l],i)=>{const x=vals[i];
+  const lab=x==null?'':x==='boca'?'Vence!':x?x:'0 · riscar';
+  return`<button type="button" data-cell="${k}" class="${full&&num[i]===mx&&mx>0?'best':''} ${full&&!x?'zero':''}"><span>${l}<small>${hint(k)||'soma dos '+ROWS.find(y=>y[0]===k)[2]}</small></span><b>${lab}</b></button>`}).join('')}</div>`;
+ const fl=ROWS.filter(([k])=>G.s[p][k]!==undefined);
+ if(fl.length)h+=`<div class="donec">Já marcadas: ${fl.map(([k,l])=>`<span>${l} ${G.s[p][k]==='X'?'riscado':G.s[p][k]}</span>`).join('')}</div>`;
+ $('vTurn').innerHTML=h;
+}
+function renderTab(){
+ const fin=done();
+ let h='<thead><tr><th></th>'+G.p.map((n,i)=>`<th class="${i===G.t&&!fin?'on':''}">${esc(n)}</th>`).join('')+'</tr></thead><tbody>';
+ for(const [k,l] of ROWS){
+  h+=`<tr><th class="c"><button type="button" data-ex="${k}" aria-label="Como funciona: ${l}">${l}<span class="q" aria-hidden="true">?</span>${hint(k)?`<small>${hint(k)}</small>`:''}</button></th>`;
+  G.p.forEach((_,i)=>{const v=G.s[i][k];
+   h+=`<td class="${i===G.t&&!fin?'on':''}"><button type="button" data-p="${i}" data-k="${k}" class="${v==='X'?'x':''}" aria-label="${esc(G.p[i])}, ${l}">${v===undefined?'':v==='X'?'riscado':v}</button></td>`});
+  h+='</tr>';
+ }
+ h+='<tr class="tot"><th class="c">Total</th>'+G.p.map((_,i)=>`<td>${total(i)}</td>`).join('')+'</tr></tbody>';
+ $('grid').innerHTML=h;
+}
+function shareText(s){const d=new Date().toLocaleDateString('pt-BR');
+ return`Bozó ${d}\n`+s.r.map((x,i)=>`${i+1}º ${x.n}: ${x.v}${s.win.includes(x.i)&&s.win.length===1?' (venceu)':''}`).join('\n')+(s.why?`\n${s.why}`:'')}
+function renderWin(){
+ const w=$('win');if(!done()){w.hidden=true;return}
+ const s=standings();w.hidden=false;
+ const names=s.win.map(i=>G.p[i]);
+ const title=G.winBoca!=null?`${names[0]} fez General de boca!`:names.length>1?'Empate: '+names.join(' e '):`${names[0]} venceu!`;
+ w.innerHTML=`<h2>${esc(title)}</h2>${s.why?`<p class="why">${esc(s.why)}</p>`:''}
+ <ol>${s.r.map(x=>`<li>${esc(x.n)}: <b>${x.v}</b> <span style="color:#5d655f;font-size:13px">${x.x} riscada${x.x===1?'':'s'}, ${x.j} nos jogos</span></li>`).join('')}</ol>
+ ${s.needDice?'<button type="button" class="tb" id="bTb">Desempate no dado</button>':''}
+ <div class="bar"><button type="button" class="pri" id="bRev">Salvar e revanche</button><button type="button" id="bSave">Só salvar</button>
+ <a class="btn" href="https://wa.me/?text=${encodeURIComponent(shareText(s))}" target="_blank" rel="noopener">WhatsApp</a>
+ <button type="button" id="bShare">Copiar resultado</button><button type="button" id="bDiscard">Descartar</button></div>
+ <p class="why" style="margin-top:10px">Na revanche, ${esc(G.p[s.win[0]])} começa jogando.</p>`;
+}
+
+function pick(p,k){
+ const r=ROWS.find(x=>x[0]===k),cur=G.s[p][k];let o='';
+ if(r[2]){for(let n=1;n<=5;n++)o+=`<button type="button" data-v="${n*r[2]}"><b>${n*r[2]}</b><br><small>${n} dado${n>1?'s':''}</small></button>`}
+ else{const b=C[k];o+=`<button type="button" data-v="${b}"><b>${b}</b><br><small>normal</small></button>`;
+  o+=k==='gen'&&C.genWins?`<button type="button" data-v="boca"><b>De boca</b><br><small>vence na hora</small></button>`:`<button type="button" data-v="${b+C.boca}"><b>${b+C.boca}</b><br><small>de boca</small></button>`}
+ o+=`<button type="button" class="x" data-v="X"><b>Riscar</b><br><small>vale 0</small></button>`;
+ sheet(`<h3>${esc(G.p[p])} · ${r[1]}</h3>${exHtml(k)}<p>${r[2]?'Quantos dados caíram com '+r[2]+'?':'Como saiu?'}</p><div class="opts" data-p="${p}" data-k="${k}">${o}</div><div class="row">${cur!==undefined?'<button type="button" data-v="clear">Apagar casa</button>':''}<button type="button" data-close>Cancelar</button></div>`);
+}
+function setCell(p,k,v){
+ const prev=G.s[p][k],l=ROWS.find(x=>x[0]===k)[1];
+ G.log.push({p,k,prev,t:G.t,wb:G.winBoca,tb:G.tbWin});G.tbWin=null;
+ if(v==='clear')delete G.s[p][k];
+ else if(v==='boca'){G.s[p][k]=C.gen+C.boca;G.winBoca=p}
+ else G.s[p][k]=v==='X'?'X':+v;
+ if(v!=='clear'&&prev===undefined&&p===G.t&&G.winBoca==null){let n=G.t,c=0;do{n=(n+1)%G.p.length;c++}while(isFull(n)&&c<G.p.length);G.t=n}
+ dice=[];boca=false;saveG();render();
+ const big=v==='boca'||(k==='gen'&&v!=='X'&&v!=='clear');
+ buzz(big||done());
+ if(v!=='clear')toast(`${G.p[p]}: ${v==='X'?'riscou':v==='boca'?'General de boca!':`${v} em`} ${v==='boca'?'':l}`,true);
+ if(done())window.scrollTo({top:0,behavior:'smooth'});
+}
+function undo(){const l=G&&G.log.pop();if(!l)return;l.prev===undefined?delete G.s[l.p][l.k]:G.s[l.p][l.k]=l.prev;G.t=l.t;G.winBoca=l.wb;G.tbWin=l.tb;saveG();render();$('toast').classList.remove('show');buzz(false)}
+
+function save(rev){
+ const s=standings();
+ DATA.history.unshift({d:Date.now(),sc:s.r.map(x=>({n:x.n,v:x.v,g:x.g,x:x.x})),win:s.win.map(i=>G.p[i]),boca:G.winBoca!=null,why:s.why||''});
+ const w=s.win[0],order=G.p.slice(w).concat(G.p.slice(0,w));
+ sel=order;saveSel();
+ if(rev){newGame(order);toast(`Revanche! ${order[0]} começa.`)}else{G=null;saveG();wake(false)}
+ render();renderHist();persist();
+}
+
+/* ---------- planilha flutuante ---------- */
+function sheet(html){$('box').innerHTML=html;$('sh').classList.add('show');const b=$('box').querySelector('button,input,textarea');b&&b.focus({preventScroll:true})}
+function close(){$('sh').classList.remove('show')}
+let tmp=null;
+function cfgSheet(){
+ tmp=tmp||JSON.parse(JSON.stringify(C));
+ const f=(k,l)=>`<label>${l}<input type="number" data-c="${k}" value="${tmp[k]}" min="0" inputmode="numeric"></label>`;
+ sheet(`<h3>Regras da casa</h3><p>Valem para as próximas jogadas.</p><div class="cfg">${f('full','Full')}${f('seg','Seguida')}${f('quad','Quadrada')}${f('gen','General')}${f('boca','Bônus de boca')}
+ <label>General de boca vence na hora<input type="checkbox" data-c="genWins" ${tmp.genWins?'checked':''}></label>
+ <h4>Desempate, nesta ordem</h4>
+ ${tmp.tb.map((t,i)=>`<div class="it"><input type="checkbox" data-tbon="${i}" ${t.on?'checked':''} aria-label="Usar ${TBN[t.k]}"><span>${i+1}. ${TBN[t.k]}</span><button type="button" data-tbmv="${i}" aria-label="Mudar ordem">${i?'↑':'↓'}</button></div>`).join('')}
+ <label>Se ainda empatar, decidir no dado<input type="checkbox" data-c="dado" ${tmp.dado?'checked':''}></label></div>
+ <div class="row"><button type="button" class="pri" id="cfgOk">Salvar</button><button type="button" data-close id="cfgNo">Cancelar</button></div>`);
+}
+function readCfg(){$('box').querySelectorAll('[data-c]').forEach(e=>{tmp[e.dataset.c]=e.type==='checkbox'?e.checked:Math.max(0,+e.value||0)});$('box').querySelectorAll('[data-tbon]').forEach(e=>tmp.tb[+e.dataset.tbon].on=e.checked)}
+function moreSheet(){
+ const sw=(id,l,on)=>`<label class="it">${l}<input type="checkbox" id="${id}" ${on?'checked':''}></label>`;
+ sheet(`<h3>${G?'Mais opções':'Ajustes'}</h3><div class="menu"><button type="button" id="mRules">Regras da casa e desempate</button></div>
+ <div class="cfg">${sw('pBig','Texto maior',pref.big)}${sw('pHc','Alto contraste',pref.hc)}${sw('pWake','Manter a tela acesa durante a partida',pref.wake)}</div>
+ <div class="row">${G?'<button type="button" id="mQuit">Encerrar partida</button>':''}<button type="button" data-close>Fechar</button></div>`);
+}
+
+/* ---------- histórico ---------- */
+function renderHist(){
+ const H=DATA.history;
+ $('hsub').textContent=H.length?`${H.length} partida${H.length>1?'s':''} salva${H.length>1?'s':''}`:'Nenhuma partida salva ainda.';
+ const w={},pl={},gen={};let best=null;
+ H.forEach(m=>{m.sc.forEach(s=>{pl[s.n]=(pl[s.n]||0)+1;w[s.n]=w[s.n]||0;gen[s.n]=(gen[s.n]||0)+(s.g||0);if(!best||s.v>best.v)best={n:s.n,v:s.v,d:m.d}});if(m.win.length===1)w[m.win[0]]++});
+ $('rank').innerHTML=Object.keys(pl).sort((a,b)=>w[b]-w[a]||pl[b]-pl[a]).slice(0,8).map(n=>`<div class="rk"><b>${esc(n)}</b><div class="n">${w[n]}</div><span>vitória${w[n]===1?'':'s'} em ${pl[n]} partida${pl[n]>1?'s':''}</span></div>`).join('');
+ let sk={},cur={};
+ H.slice().reverse().forEach(m=>m.sc.forEach(s=>{cur[s.n]=m.win.length===1&&m.win[0]===s.n?(cur[s.n]||0)+1:0;if(!sk[s.n]||cur[s.n]>sk[s.n].v)sk[s.n]={v:cur[s.n]}}));
+ const topk=o=>Object.keys(o).sort((a,b)=>(o[b].v??o[b])-(o[a].v??o[a]))[0];
+ const gk=topk(gen),sk1=topk(sk);
+ const recs=[];
+ if(best)recs.push(`<div class="rk"><em>Maior pontuação</em><div class="n">${best.v}</div><b>${esc(best.n)}</b><span>${new Date(best.d).toLocaleDateString('pt-BR')}</span></div>`);
+ if(gk&&gen[gk]>0)recs.push(`<div class="rk"><em>Mais Generais</em><div class="n">${gen[gk]}</div><b>${esc(gk)}</b></div>`);
+ if(sk1&&sk[sk1].v>1)recs.push(`<div class="rk"><em>Maior sequência de vitórias</em><div class="n">${sk[sk1].v}</div><b>${esc(sk1)}</b></div>`);
+ $('recs').innerHTML=recs.length?`<h3>Recordes</h3><div class="grid3">${recs.join('')}</div>`:'';
+ $('hlist').innerHTML=H.length?'<h3 style="margin-top:0">Partidas</h3>'+H.map((m,i)=>{const dt=new Date(m.d);
+  return`<div class="match"><div class="d"><span>${dt.toLocaleDateString('pt-BR')} às ${dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${m.why?' · '+esc(m.why):m.boca?' · General de boca':''}</span><button type="button" data-del="${i}">Apagar</button></div><ol>${m.sc.slice().sort((a,b)=>b.v-a.v).map(s=>`<li class="${m.win.includes(s.n)?'w':''}">${esc(s.n)} ${s.v}</li>`).join('')}</ol></div>`}).join('')
+  :'<div class="empty">Termine uma partida e toque em “Salvar”.</div>';
+}
+
+/* ---------- salvar e backup ---------- */
+async function persist(){
+ lsSet(LSD,DATA);
+ if(!art)return;
+ const json=JSON.stringify(DATA).replace(/</g,'\\u003c');
+ const html=SRC.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+ try{await art.publish(html)}catch(e){if(e&&/not_(granted|writer)/.test(String(e.code||e.message)))$('warn').textContent='Você pode ver o histórico, mas só o dono da página pode salvar.'}
+}
+const backup=()=>JSON.stringify({app:'bozo',v:2,history:DATA.history,players:DATA.players,cfg:DATA.cfg});
+function doImport(txt){
+ let o;try{o=JSON.parse(txt)}catch(e){toast('Esse arquivo não é um backup válido.');return}
+ if(!o||!Array.isArray(o.history)){toast('Esse arquivo não é um backup do placar.');return}
+ const ids=new Set(DATA.history.map(m=>m.d));let n=0;
+ o.history.forEach(m=>{if(m&&Array.isArray(m.sc)&&!ids.has(m.d)){DATA.history.push(m);n++}});
+ DATA.history.sort((a,b)=>b.d-a.d);
+ (o.players||[]).forEach(p=>{if(typeof p==='string'&&!P.includes(p))P.push(p)});
+ if(o.cfg)Object.assign(C,o.cfg);
+ renderHist();render();persist();toast(`${n} partida${n===1?'':'s'} importada${n===1?'':'s'}.`);
+}
+async function wake(on){
+ try{if(on&&'wakeLock' in navigator){wl=await navigator.wakeLock.request('screen')}else if(!on&&wl){await wl.release();wl=null}}
+ catch(e){if(on)toast('Aqui não foi possível manter a tela acesa.')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&pref.wake&&G)wake(true)});
+
+/* ---------- eventos ---------- */
+$('roster').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rm!=null){const n=P[+b.dataset.rm];sheet(`<h3>Excluir ${esc(n)} da lista?</h3><p>As partidas já salvas continuam no histórico.</p><div class="row"><button type="button" class="pri" id="rmYes" data-i="${b.dataset.rm}">Excluir</button><button type="button" data-close>Voltar</button></div>`);return}
+ const n=P[+b.dataset.t];if(n==null)return;
+ if(sel.includes(n))sel=sel.filter(x=>x!==n);else if(sel.length<8)sel.push(n);else toast('No máximo 8 jogadores.');
+ saveSel();renderSetup();
+});
+$('bEditR').onclick=()=>{editR=!editR;renderSetup()};
+$('fAdd').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('nName').value.trim().replace(/\s+/g,' ');if(!n)return;
+ const ex=P.find(x=>x.toLowerCase()===n.toLowerCase());if(!ex)P.push(n);
+ const nm=ex||n;if(!sel.includes(nm)&&sel.length<8)sel.push(nm);
+ $('nName').value='';saveSel();renderSetup();if(!ex)persist();
+});
+$('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,sw=(i,j)=>{[sel[i],sel[j]]=[sel[j],sel[i]]};
+ if(d.up!=null)sw(+d.up,+d.up-1);else if(d.dn!=null)sw(+d.dn,+d.dn+1);else if(d.out!=null)sel.splice(+d.out,1);else return;saveSel();renderSetup()});
+$('bShuf').onclick=()=>{for(let i=sel.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sel[i],sel[j]]=[sel[j],sel[i]]}saveSel();renderSetup()};
+$('bStart').onclick=()=>{if(sel.length){newGame(sel);render();window.scrollTo({top:0})}};
+$('bSet').onclick=moreSheet;$('bMore').onclick=moreSheet;
+$('bUndo').onclick=undo;$('toastU').onclick=undo;
+$('vbTurn').onclick=()=>{pref.view='turn';savePref();render()};
+$('vbTab').onclick=()=>{pref.view='tab';savePref();render()};
+land.addEventListener('change',()=>G&&render());
+
+$('vTurn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add){if(dice.length<5){dice.push(+d.add);dice.sort();if(dice.length===5)buzz(false)}renderTurn();return}
+ if(d.rmd!=null){dice.splice(+d.rmd,1);renderTurn();return}
+ if(b.id==='bBoca'){boca=!boca;renderTurn();return}
+ if(b.id==='bClr'){dice=[];boca=false;renderTurn();return}
+ if(d.cell){if(dice.length===5){const v=scoreDice(d.cell,dice,boca);setCell(G.t,d.cell,v===0?'X':v)}else pick(G.t,d.cell)}
+});
+$('grid').addEventListener('click',e=>{
+ const x=e.target.closest('button[data-ex]');
+ if(x){const k=x.dataset.ex,r=ROWS.find(y=>y[0]===k);sheet(`<h3>${r[1]}</h3>${exHtml(k)}<p>Se não der para marcar nada na sua vez, você pode riscar uma casa: ela fica valendo 0.</p><div class="row"><button type="button" data-close>Entendi</button></div>`);return}
+ const b=e.target.closest('button[data-k]');if(b&&G.winBoca==null)pick(+b.dataset.p,b.dataset.k)});
+$('win').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='bTb'){const s=standings();sheet(`<h3>Desempate no dado</h3><p>Cada um joga um dado. Quem tirar o maior número vence. Se empatar de novo, joguem outra vez.</p><div class="opts">${s.grp.map(x=>`<button type="button" data-tbw="${x.i}"><b>${esc(x.n)}</b><br><small>ganhou</small></button>`).join('')}</div><div class="row"><button type="button" data-close>Cancelar</button></div>`)}
+ if(b.id==='bRev')save(true);
+ if(b.id==='bSave')save(false);
+ if(b.id==='bShare'){toast(await copy(shareText(standings()))?'Resultado copiado.':'Não foi possível copiar.')}
+ if(b.id==='bDiscard')sheet(`<h3>Descartar esta partida?</h3><p>Ela não vai para o histórico.</p><div class="row"><button type="button" class="pri" id="qYes">Descartar</button><button type="button" data-close>Voltar</button></div>`);
+});
+$('box').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='cfgNo'){tmp=null}
+ if(d.close!=null){close();return}
+ const o=$('box').querySelector('.opts[data-k]');
+ if(o&&d.v){close();setCell(+o.dataset.p,o.dataset.k,d.v);return}
+ if(d.tbw!=null){G.tbWin=+d.tbw;saveG();close();render();buzz(true);return}
+ if(d.tbmv!=null){readCfg();const i=+d.tbmv,j=i?i-1:1;[tmp.tb[i],tmp.tb[j]]=[tmp.tb[j],tmp.tb[i]];cfgSheet();return}
+ if(b.id==='cfgOk'){readCfg();Object.assign(C,tmp);tmp=null;close();render();persist();toast('Regras salvas.');return}
+ if(b.id==='mRules'){tmp=null;cfgSheet();return}
+ if(b.id==='mQuit'){sheet(`<h3>Encerrar partida?</h3><p>Os pontos desta partida serão perdidos.</p><div class="row"><button type="button" class="pri" id="qYes">Encerrar</button><button type="button" data-close>Voltar</button></div>`);return}
+ if(b.id==='qYes'){sel=G.p.slice();saveSel();G=null;saveG();wake(false);close();render();return}
+ if(b.id==='rmYes'){const i=+d.i,n=P[i];P.splice(i,1);sel=sel.filter(x=>x!==n);if(!P.length)editR=false;saveSel();close();renderSetup();persist();return}
+ if(b.id==='dYes'){DATA.history.splice(+d.i,1);close();renderHist();persist();return}
+ if(b.id==='impOk'){const t=$('impT').value;close();doImport(t);return}
+});
+$('box').addEventListener('change',e=>{const t=e.target;
+ if(t.id==='pBig'){pref.big=t.checked;applyPref();savePref()}
+ if(t.id==='pHc'){pref.hc=t.checked;applyPref();savePref()}
+ if(t.id==='pWake'){pref.wake=t.checked;savePref();if(G)wake(t.checked)}
+});
+$('sh').addEventListener('click',e=>{if(e.target.id==='sh'){tmp=null;close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('hlist').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;
+ sheet(`<h3>Apagar esta partida?</h3><div class="row"><button type="button" class="pri" id="dYes" data-i="${i}">Apagar</button><button type="button" data-close>Voltar</button></div>`)});
+$('bCopyB').onclick=async()=>toast(await copy(backup())?'Backup copiado. Cole num lugar seguro, como o app Notas.':'Não foi possível copiar.');
+$('bExp').onclick=async()=>{
+ const name=`bozo-backup-${new Date().toLocaleDateString('sv')}.json`;
+ if(dl){try{await dl.save({filename:name,data:backup()});return}catch(e){toast('O arquivo não foi salvo.');return}}
+ try{const f=new File([backup()],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Backup do Bozó'});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();
+ }catch(e){if(e&&e.name!=='AbortError')toast('Use “Copiar backup” neste aparelho.')}
+};
+$('fImp').addEventListener('change',async e=>{const f=e.target.files[0];if(f)doImport(await f.text());e.target.value=''});
+$('bPaste').onclick=()=>sheet(`<h3>Colar backup</h3><p>Cole aqui o texto copiado com “Copiar backup”. As partidas que já existem não são duplicadas.</p><textarea id="impT" aria-label="Texto do backup"></textarea><div class="row"><button type="button" class="pri" id="impOk">Importar</button><button type="button" data-close>Cancelar</button></div>`);
+
+render();renderHist();
+if(G&&pref.wake)wake(true);
+(async()=>{
+ try{art=await claude.use('artifact')}catch(e){art=null}
+ if(art){try{dl=await claude.use('downloads')}catch(e){dl=null};return}
+ const s=lsGet(LSD,null);
+ if(s&&Array.isArray(s.history)){DATA=s;norm();C=DATA.cfg;P=DATA.players;sel=sel.filter(n=>P.includes(n));render();renderHist()}
+ if(!window.navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)$('warn').textContent='Nesta visualização, jogadores e histórico ficam só neste aparelho.';
+ else $('warn').textContent='Jogadores e histórico ficam guardados neste iPhone. Faça backup de vez em quando.';
+})();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
