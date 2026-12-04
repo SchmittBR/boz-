@@ -36,6 +36,7 @@ Os dados só saem do aparelho quando o usuário decide:
 
 ## Apagar os dados
 
-- Uma partida: **Histórico → Apagar**.
+- Uma partida: **Histórico**, ícone de lixeira na partida.
+- Todo o histórico: **Ajustes → Backup e compartilhamento → Apagar todo o histórico**.
 - Um jogador: **Nova partida → Editar lista → ✕**.
 - Tudo: remova o app da tela de início e apague os dados do site em **Ajustes do iPhone → Apps → Safari → Avançado → Dados dos Sites**.

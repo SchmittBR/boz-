@@ -28,10 +28,24 @@ Quando uma versão nova é publicada, o app baixa os arquivos novos na próxima 
 
 ## Levar os dados para outro aparelho
 
-1. No aparelho antigo, vá em **Histórico → Backup** e toque em **Exportar arquivo** ou **Copiar backup**.
-2. No aparelho novo, toque em **Importar arquivo** ou **Colar backup**.
+1. No aparelho antigo, vá em **Ajustes → Backup e compartilhamento** e toque em **Exportar arquivo** ou **Copiar backup**.
+2. No aparelho novo, abra a mesma tela e toque em **Importar arquivo** ou **Colar backup**.
 
 A importação junta os dados: partidas repetidas não são duplicadas e jogadores novos são acrescentados à lista.
+
+## Guardar no iCloud ou no Google Drive
+
+Em **Ajustes → Backup e compartilhamento → Exportar arquivo**, o iPhone abre a tela de compartilhamento:
+
+- **Salvar em Arquivos → iCloud Drive** guarda o backup no iCloud.
+- **Drive** guarda no Google Drive, se o app estiver instalado.
+
+## Compartilhar com outra pessoa
+
+1. Exporte o arquivo e envie por **WhatsApp** ou **AirDrop**.
+2. A outra pessoa abre o app dela e vai em **Ajustes → Backup e compartilhamento → Importar arquivo**.
+
+As partidas se juntam às que ela já tem.
 
 ## Publicação no GitHub Pages
 
@@ -51,4 +65,4 @@ O GitHub Pages gratuito exige que o repositório seja **público**. O repositór
 | Não aparece "Adicionar à Tela de Início" | Confirme que está no Safari, e não dentro de outro app como WhatsApp ou Instagram. Abra o link direto no Safari. |
 | O app não abre sem internet | Abra uma vez com internet pelo ícone e espere carregar por completo. |
 | O histórico sumiu | Os dados de sites do Safari podem ter sido apagados. Restaure pelo último backup. |
-| A tela continua apagando | Ative em **Ajustes → Manter a tela acesa**. Exige iOS 16.4 ou mais novo e o app instalado. |
+| A tela continua apagando | Ative em **Ajustes → Preferências → Manter a tela acesa**. Exige iOS 16.4 ou mais novo e o app instalado. |

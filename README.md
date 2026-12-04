@@ -39,11 +39,21 @@ O Placar de Bozó substitui o papel e a caneta na mesa de jogo. Ele é um **PWA*
 - **Revanche**: nova partida com os mesmos jogadores. Quem venceu começa.
 - Resultado compartilhável pelo WhatsApp ou copiado.
 
+**Navegação**
+- Barra inferior fixa com três abas: **Jogar**, **Histórico** e **Ajustes**.
+- Durante a partida, a aba Jogar vira **Partida** e ganha um indicador de jogo em andamento.
+
 **Histórico**
-- Lista de partidas com data, hora, pontuação e motivo do desempate.
-- Ranking de vitórias por jogador.
-- Recordes: maior pontuação, mais Generais e maior sequência de vitórias.
-- Backup: exportar e importar arquivo `.json`, ou copiar e colar o texto.
+- Tela própria, com o total de partidas, Generais e pontos.
+- Filtro por jogador, com vitórias, aproveitamento, média e melhor pontuação.
+- Ranking de vitórias, recordes (maior pontuação, mais Generais e maior sequência de vitórias) e partidas agrupadas por dia.
+- Compartilhamento de qualquer partida antiga pelo WhatsApp ou copiada.
+
+**Ajustes**
+- **Regras da casa**: pontos das casas de jogo, bônus de boca e ordem do desempate.
+- **Como jogar**: guia ilustrado das 10 casas, da jogada de boca e do desempate.
+- **Preferências**: tela inicial da partida, tela acesa, vibração, texto maior e alto contraste.
+- **Backup e compartilhamento**: exportar para iCloud Drive, Google Drive, WhatsApp ou AirDrop, copiar, importar, colar e apagar o histórico.
 
 **Conforto**
 - Texto maior e alto contraste.
@@ -70,6 +80,17 @@ O passo a passo completo, com Android e atualização, está em [docs/INSTALACAO
 | [Contribuição](CONTRIBUTING.md) | Como rodar localmente, padrões e publicação |
 | [Changelog](CHANGELOG.md) | Histórico de versões |
 
+## Telas
+
+```
+Jogar ──────── Nova partida → Partida (Vez | Tabela) → Resultado
+Histórico ──── Resumo · Filtro por jogador · Ranking · Recordes · Partidas
+Ajustes ────── Regras da casa
+               Como jogar
+               Preferências
+               Backup e compartilhamento
+```
+
 ## Estrutura do repositório
 
 ```
@@ -93,7 +114,7 @@ O passo a passo completo, com Android e atualização, está em [docs/INSTALACAO
 
 ## Limitações conhecidas
 
-- **Dados por aparelho**: jogadores e histórico ficam no navegador do aparelho e não sincronizam entre celulares. Use o backup para transferir.
+- **Dados por aparelho**: jogadores e histórico ficam no navegador do aparelho e não sincronizam entre celulares. Use **Ajustes → Backup** para transferir.
 - **Limpeza do Safari**: apagar os dados de sites do Safari apaga o histórico. Faça backup de vez em quando.
 - **Vibração no iPhone**: o iOS não oferece vibração para páginas web. O app usa um recurso alternativo que funciona a partir do iOS 18.
 - **Tela acesa**: depende do suporte do aparelho (iOS 16.4 ou mais novo, com o app instalado na tela de início).

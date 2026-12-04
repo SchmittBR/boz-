@@ -3,6 +3,26 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] - 2026-12-03
+
+### Adicionado
+- Barra de navegação fixa na parte inferior, com as abas **Jogar**, **Histórico** e **Ajustes**.
+- Indicador de partida em andamento na aba Jogar.
+- Tela de **Histórico** com resumo (partidas, Generais e pontos), filtro por jogador e estatísticas individuais: vitórias, aproveitamento, média e melhor pontuação.
+- Partidas do histórico agrupadas por dia (Hoje, Ontem, data).
+- Compartilhamento de partidas antigas.
+- Tela **Ajustes** com sub-telas: Regras da casa, Como jogar, Preferências e Backup e compartilhamento.
+- Guia ilustrado **Como jogar**, com exemplos de dados para cada casa.
+- Opção de tela inicial da partida (Vez ou Tabela) e opção de desligar a vibração.
+- Botão para voltar às regras padrão.
+- Opção de apagar todo o histórico, com confirmação.
+
+### Alterado
+- Opções de backup saíram do histórico e foram para **Ajustes → Backup e compartilhamento**.
+- Regras da casa saíram do painel flutuante e ganharam tela própria, com botão de salvar que só ativa quando há mudança.
+- Ações da partida (Desfazer, Vez/Tabela, Encerrar) ficam numa barra logo acima das abas.
+- Cache do service worker atualizado para `bozo-v3`.
+
 ## [2.0.0] - 2026-12-03
 
 ### Adicionado

@@ -21,12 +21,26 @@
 
 O documento está dividido em seções, cada uma com seu `<style>` logo antes do HTML correspondente:
 
-1. **Tokens e base**: variáveis de cor (`--felt`, `--ivory`, `--red`…), tema claro e escuro via `light-dark()`, classes `big` e `hc` para texto maior e alto contraste.
-2. **Cabeçalho e nova partida**: jogadores salvos, ordem e início.
-3. **Partida**: modo Vez (`#vTurn`), modo Tabela (`#vTab`) e painel de resultado (`#win`).
-4. **Histórico**: ranking, recordes, partidas e backup.
-5. **Barra inferior, aviso e painel flutuante**: `#bbar`, `#toast`, `#sh`.
+1. **Tokens e base**: variáveis de cor (`--felt`, `--ivory`, `--red`…), tema claro e escuro via `light-dark()`, classes `big` e `hc` para texto maior e alto contraste, e os ícones SVG (`<symbol>`).
+2. **Tela Jogar** (`#s-jogar`): nova partida, modo Vez (`#vTurn`), modo Tabela (`#vTab`) e resultado (`#win`).
+3. **Tela Histórico** (`#s-historico`): resumo, filtro por jogador, ranking, recordes e partidas.
+4. **Tela Ajustes** (`#s-ajustes`) e suas sub-telas: `#s-regras`, `#s-guia`, `#s-preferencias` e `#s-backup`.
+5. **Barras fixas**: abas (`.tabs`), ações da partida (`#acts`), aviso (`#toast`) e painel flutuante (`#sh`).
 6. **Script**: um único bloco no fim do `<body>`.
+
+### Navegação
+
+Cada tela é uma `<section class="screen">`. A função `go(rota)` mostra uma e esconde as outras, marca a aba ativa e grava a rota no endereço (`#historico`, `#backup`…). Assim, recarregar a página volta para a mesma tela.
+
+| Rota | Tela | Aba |
+|---|---|---|
+| `#jogar` | Nova partida ou partida em andamento | Jogar |
+| `#historico` | Histórico | Histórico |
+| `#ajustes` | Menu de ajustes | Ajustes |
+| `#regras` | Regras da casa | Ajustes |
+| `#guia` | Como jogar | Ajustes |
+| `#preferencias` | Preferências | Ajustes |
+| `#backup` | Backup e compartilhamento | Ajustes |
 
 ### Principais funções
 
@@ -37,7 +51,9 @@ O documento está dividido em seções, cada uma com seu `<style>` logo antes do
 | `undo()` | Desfaz a última marcação |
 | `standings()` | Ordena os jogadores e aplica o desempate |
 | `save(revanche)` | Grava a partida no histórico e, se pedido, inicia a revanche |
-| `renderTurn()`, `renderTab()`, `renderWin()`, `renderHist()` | Desenham cada parte da tela a partir do estado |
+| `go(rota)` | Troca de tela e sincroniza abas e barra de ações |
+| `renderTurn()`, `renderTab()`, `renderWin()`, `renderHist()` | Desenham a partida e o histórico a partir do estado |
+| `renderRules()`, `renderGuide()`, `renderPrefs()`, `renderBackup()` | Desenham as telas de Ajustes |
 | `persist()` | Grava os dados permanentes |
 | `doImport(texto)` | Valida e mescla um backup |
 
@@ -100,7 +116,7 @@ Cada casa guarda um número, ou `"X"` quando riscada. Chaves das casas: `a1`…`
 | `bozo-dados` | `DATA` |
 | `bozo-partida` | Partida em andamento, que sobrevive ao fechamento do app |
 | `bozo-sel` | Jogadores e ordem escolhidos para a próxima partida |
-| `bozo-prefs` | Modo de visualização, texto maior, alto contraste, tela acesa |
+| `bozo-prefs` | Tela inicial da partida, texto maior, alto contraste, tela acesa, vibração |
 
 Todo acesso ao `localStorage` está protegido por `try/catch`. Se o armazenamento falhar, o app continua funcionando na memória.
 
