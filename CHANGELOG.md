@@ -3,6 +3,18 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.2.1] - 2026-12-03
+
+### Corrigido
+- Cinco dados iguais não contam mais como Quadrada. A Quadrada exige exatamente quatro iguais.
+
+### Alterado
+- A face 4 do dado agora tem pintas vermelhas, como nos dados tradicionais.
+- Os ícones da Quadrada e do General mostram os dados em duas linhas.
+- Ao tocar numa casa já marcada, no modo Vez ou na Tabela, o app pergunta antes se você quer editar ou voltar.
+- Casas que valeriam 0 mostram "0" com "riscar" embaixo, sem empurrar o nome da casa.
+- Cache do service worker atualizado para `bozo-v5`.
+
 ## [2.2.0] - 2026-12-03
 
 ### Adicionado

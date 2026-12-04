@@ -38,7 +38,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 .vh{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .die{width:var(--s,30px);height:var(--s,30px);border-radius:calc(var(--s,30px)*.22);background:var(--ivory);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:calc(var(--s,30px)*.14);box-shadow:0 3px 0 #c9bfa5,0 6px 10px #0005;flex:none}
 .die i{width:calc(var(--s,30px)*.2);height:calc(var(--s,30px)*.2);border-radius:50%;background:#222;place-self:center;visibility:hidden}
-.die i.on{visibility:visible}.die.f1 i.on{background:var(--red)}
+.die i.on{visibility:visible}.die.f1 i.on,.die.f4 i.on{background:var(--red)}
 svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -141,12 +141,17 @@ body.onplay{background:var(--felt2)}
 .cells button b{font-size:22px;font-weight:800;white-space:nowrap}
 .cells button small{display:block;font-size:12px;opacity:.7}
 .cells button.best{border:2px solid var(--ivory)!important;background:#ffffff26!important}
-.cells button.zero b{font-size:14px;opacity:.75;font-weight:500}
+.cells button.zero b{font-size:18px;opacity:.7;text-align:center;line-height:1.1}
+.cells button b small{font-size:11px;font-weight:500;opacity:.9}
 .cells button .cl{flex:1;display:block}
 .ci{display:inline-flex;align-items:center;flex:none}
 .stk{display:inline-flex;align-items:center}
 .stk .die+.die{margin-left:calc(var(--s)*-.62)}
 .stk .die{box-shadow:0 1px 0 #c9bfa5,-1px 0 3px #0004}
+.stk.two{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:calc(var(--s)*3 + 4px)}
+.stk.two.q4{width:calc(var(--s)*2 + 2px)}
+.stk.two .die+.die{margin-left:0}
+.stk.two .die{box-shadow:0 1px 0 #c9bfa5}
 .cells button.done{background:var(--ivory)!important;border-color:var(--ivory)!important;color:#1b1f1d;position:relative}
 .cells button.done b{color:var(--felt)}
 .cells button.done small{opacity:.6}
@@ -169,7 +174,7 @@ body.onplay{background:var(--felt2)}
 .pr .pts b{font-size:24px;font-weight:800}
 .pr .pts small{display:block}
 .g th.c button{display:flex!important;align-items:center;gap:8px}
-.g th.c .ci{width:34px;justify-content:center}
+.g th.c .ci{width:38px;justify-content:center}
 @media (max-width:430px){.g th.c small{display:none}.g th.c .q{display:none}}
 .sheetv{background:#00000026;border:2px solid var(--chalk);border-radius:16px;padding:8px;overflow-x:auto;margin-top:14px}
 table.g{border-collapse:collapse;width:100%;min-width:280px}
@@ -465,13 +470,13 @@ function expl(k){
 }
 const EXD={a1:[1,1,1,4,6],a2:[2,2,5,5,6],a3:[3,3,3,2,6],a4:[4,4,1,2,3],a5:[5,5,5,5,1],a6:[6,6,6,2,3],full:[3,3,3,5,5],seg:[2,3,4,5,6],quad:[6,6,6,6,2],gen:[4,4,4,4,4]};
 const EXI={full:[3,3,5],seg:[2,3,4],quad:[6,6,6,6],gen:[5,5,5,5,5]};
-const casaIc=(k,s)=>{const f=(ROWS.find(x=>x[0]===k)||[])[2];return`<span class="ci" aria-hidden="true">${f?die(f,s):`<span class="stk" style="--s:${Math.round(s*.72)}px">${EXI[k].map(v=>die(v,Math.round(s*.72))).join('')}</span>`}</span>`};
+const casaIc=(k,s)=>{const f=(ROWS.find(x=>x[0]===k)||[])[2];if(f)return`<span class="ci" aria-hidden="true">${die(f,s)}</span>`;const d=EXI[k],two=d.length>3,m=Math.round(s*(two?.56:.72));return`<span class="ci" aria-hidden="true"><span class="stk${two?' two':''}${d.length===4?' q4':''}" style="--s:${m}px">${d.map(v=>die(v,m)).join('')}</span></span>`};
 const exHtml=k=>{const[a,b]=expl(k);return`<div class="ex"><p>${a}</p><p class="eg">${b}</p></div>`};
 function scoreDice(k,d,bc){
  const c=[0,0,0,0,0,0,0];d.forEach(v=>c[v]++);
  const f=(ROWS.find(x=>x[0]===k)||[])[2];if(f)return c[f]*f;
  const cs=c.slice(1).filter(Boolean).sort((a,b)=>b-a),u=[...new Set(d)].sort().join('');
- const ok={full:cs[0]===3&&cs[1]===2,seg:u==='12345'||u==='23456',quad:cs[0]>=4,gen:cs[0]===5}[k];
+ const ok={full:cs[0]===3&&cs[1]===2,seg:u==='12345'||u==='23456',quad:cs[0]===4,gen:cs[0]===5}[k];
  if(!ok)return 0;
  if(k==='gen'&&bc&&C.genWins)return'boca';
  return C[k]+(bc?C.boca:0);
@@ -540,9 +545,13 @@ function renderTurn(){
  <div class="trow"><span class="hint">${full?'Toque numa casa livre para marcar.':'Toque nos dados que caíram e veja quanto vale cada casa.'}</span><button type="button" class="tog sm" id="bBoca" aria-pressed="${boca}">De boca</button>${dice.length?'<button type="button" class="sm" id="bClr">Limpar</button>':''}</div></div>
  <div class="cells">${ROWS.map(([k,l])=>{const v=G.s[p][k],sub=hint(k)||'soma dos '+ROWS.find(y=>y[0]===k)[2];
   if(v!==undefined)return`<button type="button" data-cell="${k}" class="done ${v==='X'?'xx':''}" aria-label="${l}: ${v==='X'?'riscado':v+' pontos'}. Toque para corrigir">${casaIc(k,24)}<span class="cl">${l}<small>${sub}</small></span><b>${v==='X'?'riscado':v}</b></button>`;
-  const x=fv[k],lab=x==null?'':x==='boca'?'Vence!':x?x:'0 · riscar',n=x==='boca'?999:x||0;
+  const x=fv[k],lab=x==null?'':x==='boca'?'Vence!':x?x:'0<small>riscar</small>',n=x==='boca'?999:x||0;
   return`<button type="button" data-cell="${k}" class="${full&&n===mx&&mx>0?'best':''} ${full&&!x?'zero':''}">${casaIc(k,24)}<span class="cl">${l}<small>${sub}</small></span><b>${lab}</b></button>`}).join('')}</div>`;
  $('vTurn').innerHTML=h;
+}
+function askEdit(p,k){
+ const r=ROWS.find(x=>x[0]===k),v=G.s[p][k];buzz(false);
+ sheet(`<h3>${r[1]} já foi marcada</h3><div class="ex" style="display:flex;align-items:center;gap:12px">${casaIc(k,30)}<p style="margin:0;flex:1"><b>${esc(G.p[p])}</b><br><span style="color:var(--mute);font-size:14px">${v==='X'?'Casa riscada, vale 0':v+' pontos'}</span></p></div><p>Quer mudar o que foi marcado nesta casa?</p><div class="brow"><button type="button" data-close class="pri">Voltar</button><button type="button" id="edYes" data-p="${p}" data-k="${k}">Editar</button></div>`);
 }
 function placar(){
  const fin=done(),r=G.p.map((n,i)=>({n,i,v:total(i),c:ROWS.filter(([k])=>G.s[i][k]!==undefined).length})).sort((a,b)=>b.v-a.v||b.c-a.c),lead=r[0].v;
@@ -758,7 +767,7 @@ $('vTurn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.id==='bBoca'){boca=!boca;renderTurn();return}
  if(b.id==='bClr'){dice=[];boca=false;renderTurn();return}
  if(b.id==='bPlacar'){placar();return}
- if(d.cell){if(G.s[G.t][d.cell]!==undefined){pick(G.t,d.cell);return}if(dice.length===5){const v=scoreDice(d.cell,dice,boca);setCell(G.t,d.cell,v===0?'X':v)}else pick(G.t,d.cell)}
+ if(d.cell){if(G.s[G.t][d.cell]!==undefined){askEdit(G.t,d.cell);return}if(dice.length===5){const v=scoreDice(d.cell,dice,boca);setCell(G.t,d.cell,v===0?'X':v)}else pick(G.t,d.cell)}
 });
 $('grid').addEventListener('click',e=>{
  const x=e.target.closest('button[data-ex]');
@@ -769,6 +778,7 @@ $('grid').addEventListener('click',e=>{
   const l=ROWS.find(y=>y[0]===k)[1],curFree=G.s[G.t][k]===undefined;buzz(true);
   sheet(`<h3>Não é a vez de ${esc(G.p[p])}</h3><p>Agora é a vez de <b>${esc(G.p[G.t])}</b>. Marcar ${l} para ${esc(G.p[p])} mesmo assim? A vez não muda.</p><div class="brow">${curFree?`<button type="button" class="pri" id="toCur" data-k="${k}">Marcar para ${esc(G.p[G.t])}</button>`:''}<button type="button" id="toOther" data-p="${p}" data-k="${k}">Marcar para ${esc(G.p[p])}</button></div><div class="brow"><button type="button" data-close>Cancelar</button></div>`);
   return}
+ if(G.s[p][k]!==undefined){askEdit(p,k);return}
  pick(p,k)});
 $('win').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='bTb'){const s=standings();sheet(`<h3>Desempate no dado</h3><p>Cada um joga um dado. Quem tirar o maior número vence. Se empatar de novo, joguem outra vez.</p><div class="opts">${s.grp.map(x=>`<button type="button" data-tbw="${x.i}"><b>${esc(x.n)}</b><br><small>ganhou</small></button>`).join('')}</div><div class="brow"><button type="button" data-close>Cancelar</button></div>`)}
@@ -817,6 +827,7 @@ $('box').addEventListener('click',async e=>{
  const o=$('box').querySelector('.opts[data-k]');
  if(o&&d.v){close();setCell(+o.dataset.p,o.dataset.k,d.v);return}
  if(d.tbw!=null){G.tbWin=+d.tbw;saveG();close();render();buzz(true);return}
+ if(b.id==='edYes'){pick(+d.p,d.k);return}
  if(b.id==='toCur'){pick(G.t,d.k);return}
  if(b.id==='toOther'){pick(+d.p,d.k);return}
  if(b.id==='plTab'){close();pref.view='tab';savePref();render();return}

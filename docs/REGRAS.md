@@ -38,8 +38,10 @@ Em cada uma, soma-se apenas os dados que caíram com aquele número.
 |---|---|---|---|---|
 | Full | Três dados iguais e dois iguais entre si | 3-3-3-5-5 | 20 | 25 |
 | Seguida | Sequência de 1 a 5 ou de 2 a 6, em qualquer ordem | 4-2-5-3-6 | 30 | 35 |
-| Quadrada | Quatro dados iguais | 6-6-6-6-2 | 40 | 45 |
+| Quadrada | Exatamente quatro dados iguais | 6-6-6-6-2 | 40 | 45 |
 | General | Cinco dados iguais | 4-4-4-4-4 | 50 | vence a partida |
+
+> Cinco dados iguais são um General e **não** valem como Quadrada.
 
 ## Jogada de boca
 
