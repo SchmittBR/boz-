@@ -173,7 +173,7 @@ body.onplay{background:var(--felt2)}
 .pr .pts{text-align:right;white-space:nowrap}
 .pr .pts b{font-size:24px;font-weight:800}
 .pr .pts small{display:block}
-.g th.c button{display:flex!important;align-items:center;gap:8px}
+.g th.c button{display:flex!important;align-items:center;gap:10px}
 .g th.c .ci{width:38px;justify-content:center}
 @media (max-width:430px){.g th.c small{display:none}.g th.c .q{display:none}}
 .sheetv{background:#00000026;border:2px solid var(--chalk);border-radius:16px;padding:8px;overflow-x:auto;margin-top:14px}
@@ -469,7 +469,7 @@ function expl(k){
   gen:['Os cinco dados com o mesmo número.',`Exemplo: 4-4-4-4-4. Vale ${b}. ${C.genWins?'De boca, ganha a partida na hora.':`De boca, vale ${bb}.`}`]}[k];
 }
 const EXD={a1:[1,1,1,4,6],a2:[2,2,5,5,6],a3:[3,3,3,2,6],a4:[4,4,1,2,3],a5:[5,5,5,5,1],a6:[6,6,6,2,3],full:[3,3,3,5,5],seg:[2,3,4,5,6],quad:[6,6,6,6,2],gen:[4,4,4,4,4]};
-const EXI={full:[3,3,5],seg:[2,3,4],quad:[6,6,6,6],gen:[5,5,5,5,5]};
+const EXI={full:[3,3,3,5,5],seg:[1,2,3,4,5],quad:[6,6,6,6],gen:[5,5,5,5,5]};
 const casaIc=(k,s)=>{const f=(ROWS.find(x=>x[0]===k)||[])[2];if(f)return`<span class="ci" aria-hidden="true">${die(f,s)}</span>`;const d=EXI[k],two=d.length>3,m=Math.round(s*(two?.56:.72));return`<span class="ci" aria-hidden="true"><span class="stk${two?' two':''}${d.length===4?' q4':''}" style="--s:${m}px">${d.map(v=>die(v,m)).join('')}</span></span>`};
 const exHtml=k=>{const[a,b]=expl(k);return`<div class="ex"><p>${a}</p><p class="eg">${b}</p></div>`};
 function scoreDice(k,d,bc){

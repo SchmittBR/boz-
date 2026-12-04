@@ -3,6 +3,13 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.2.2] - 2026-12-04
+
+### Alterado
+- Os ícones do Full (3-3-3 e 5-5) e da Seguida (1-2-3 e 4-5) agora mostram os 5 dados em duas linhas, no mesmo padrão do General.
+- Mais espaço entre o ícone e o nome da casa na Tabela.
+- Cache do service worker atualizado para `bozo-v6`.
+
 ## [2.2.1] - 2026-12-03
 
 ### Corrigido
